@@ -43,7 +43,7 @@ kv_cache_tokens: 315543   # hybrid attention: 16 in flight never preempted
 
 - **More KV room than the card's model sizes suggest.** Only 6 of the 24 layers use full attention, so the KV cache is about 14 KiB per token. On a 16 GB card shared with another workload (0.60 of memory), 16 pages in flight never preempted.
 - **Why 4 tokens beat 3 here.** Acceptance drops from 87 % to 81 %, but each step yields 3.2 instead of 2.6 accepted tokens. At batch 8–16 the 2B model is still memory-bandwidth-bound, so checking one more token costs little. We did not test 5 or more.
-- **Charts are not transcribed with the card's prompt.** Rule 1 of the parsing prompt makes every `figure` element's text an empty string. In our run, all 36 figure elements were empty, so values printed inside charts were not in the output (one chart page kept 9 of 59 text-layer numbers). If chart values matter, run a second pass on the figure crops with a chart-to-data prompt. The card lists chart-to-data as a supported task.
+- **Charts are not transcribed with the card's prompt.** Rule 1 of the parsing prompt makes every `figure` element's text an empty string. In our run, all 40 figure elements were empty, so values printed inside charts were not in the output (one chart page kept 9 of 59 text-layer numbers). If chart values matter, run a second pass on the figure crops with a chart-to-data prompt. The card lists chart-to-data as a supported task.
 - **Start-up memory profile.** `--limit-mm-per-prompt '{"image":{"count":1,"width":1800,"height":1800}}'` sizes only vLLM's start-up profile, not how real images are processed. Keep it at least as large as the images you send.
 
 ## Intel Arc (A380) with llama.cpp Vulkan: empty output, and the workaround
